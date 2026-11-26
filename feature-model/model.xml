@@ -2,62 +2,125 @@
 <featureModel>
     <struct>
         <and abstract="true" mandatory="true" name="FinCore_SPL">
-            <and mandatory="true" name="Core_Bancario">
-                <feature mandatory="true" name="IAM"/>
-                <feature mandatory="true" name="Core_Ledger"/>
-                <feature mandatory="true" name="Historial_Movimientos"/>
-                <feature mandatory="true" name="Notificaciones"/>
-                <feature mandatory="true" name="Auditoria_Logs"/>
-                <feature mandatory="true" name="Seguridad_Cifrado"/>
-                <feature mandatory="true" name="Limites_Transaccionales"/>
-                <feature mandatory="true" name="BackOffice_Admin"/>
+            <description>Línea de productos para core bancario y billeteras digitales.</description>
+            <and abstract="true" mandatory="true" name="Core_Bancario">
+                <description>Activos comunes que están en todos los productos.</description>
+                <feature mandatory="true" name="IAM">
+                    <description>Gestión de identidades, sesiones y permisos.</description>
+                </feature>
+                <feature mandatory="true" name="Core_Ledger">
+                    <description>Libro mayor de partida doble que preserva los saldos.</description>
+                </feature>
+                <feature mandatory="true" name="Historial_Movimientos">
+                    <description>Consulta y descarga de movimientos y extractos.</description>
+                </feature>
+                <feature mandatory="true" name="Notificaciones">
+                    <description>Avisos al titular después de cada operación.</description>
+                </feature>
+                <feature mandatory="true" name="Auditoria_Logs">
+                    <description>Registro de quién hizo cada cambio y cuándo.</description>
+                </feature>
+                <feature mandatory="true" name="Seguridad_Cifrado">
+                    <description>Cifrado de datos en tránsito y en reposo.</description>
+                </feature>
+                <feature mandatory="true" name="Limites_Transaccionales">
+                    <description>Topes por operación y diarios por cuenta.</description>
+                </feature>
+                <feature mandatory="true" name="BackOffice_Admin">
+                    <description>Consola de operaciones y administración.</description>
+                </feature>
             </and>
-            <or mandatory="true" name="Canales_Acceso">
-                <feature name="Canal_Web"/>
-                <feature name="Canal_Mobile"/>
-                <feature name="Canal_USSD"/>
+            <or abstract="true" mandatory="true" name="Canales_Acceso">
+                <description>Canales por los que el cliente usa el producto.</description>
+                <feature name="Canal_Web">
+                    <description>Aplicación web para navegador.</description>
+                </feature>
+                <feature name="Canal_Mobile">
+                    <description>Aplicación móvil iOS y Android.</description>
+                </feature>
+                <feature name="Canal_USSD">
+                    <description>Menú USSD para teléfonos sin datos móviles.</description>
+                </feature>
             </or>
-            <or mandatory="true" name="Autenticacion">
-                <feature name="Auth_Password"/>
-                <feature name="Auth_Biometria"/>
-                <feature name="Auth_Token_OTP"/>
+            <or abstract="true" mandatory="true" name="Autenticacion">
+                <description>Métodos de autenticación disponibles.</description>
+                <feature name="Auth_Password">
+                    <description>Usuario y contraseña.</description>
+                </feature>
+                <feature name="Auth_Biometria">
+                    <description>Huella o rostro desde el teléfono.</description>
+                </feature>
+                <feature name="Auth_Token_OTP">
+                    <description>Código de un solo uso (OTP).</description>
+                </feature>
             </or>
-            <or mandatory="true" name="Redes_Pago">
-                <feature name="Pago_ACH_Local"/>
-                <feature name="Pago_QR"/>
-                <feature name="Pago_Tarjetas"/>
-                <feature name="Pago_SWIFT"/>
+            <or abstract="true" mandatory="true" name="Redes_Pago">
+                <description>Redes de pago integradas.</description>
+                <feature name="Pago_ACH_Local">
+                    <description>Transferencias interbancarias locales (ACH/SPI).</description>
+                </feature>
+                <feature name="Pago_QR">
+                    <description>Cobros y pagos con código QR.</description>
+                </feature>
+                <feature name="Pago_Tarjetas">
+                    <description>Pagos con tarjeta de débito o crédito.</description>
+                </feature>
+                <feature name="Pago_SWIFT">
+                    <description>Transferencias internacionales por SWIFT.</description>
+                </feature>
             </or>
-            <and name="Modulo_Creditos">
-                <feature mandatory="true" name="Tabla_Amortizacion"/>
-                <feature name="Scoring_IA"/>
+            <and abstract="true" name="Modulo_Creditos">
+                <description>Módulo de préstamos.</description>
+                <feature mandatory="true" name="Tabla_Amortizacion">
+                    <description>Cálculo de cuotas y tabla de amortización.</description>
+                </feature>
+                <feature name="Scoring_IA">
+                    <description>Evaluación de riesgo crediticio con un modelo de IA.</description>
+                </feature>
             </and>
-            <alt mandatory="true" name="Regulacion_Pais">
-                <feature name="Reg_Ecuador_SRI"/>
-                <feature name="Reg_Peru_SUNAT"/>
-                <feature name="Reg_Colombia_DIAN"/>
+            <alt abstract="true" mandatory="true" name="Regulacion_Pais">
+                <description>Adaptador fiscal del país donde opera el producto.</description>
+                <feature name="Reg_Ecuador_SRI">
+                    <description>Adaptador para el SRI de Ecuador.</description>
+                </feature>
+                <feature name="Reg_Peru_SUNAT">
+                    <description>Adaptador para la SUNAT de Perú.</description>
+                </feature>
+                <feature name="Reg_Colombia_DIAN">
+                    <description>Adaptador para la DIAN de Colombia.</description>
+                </feature>
             </alt>
-            <alt mandatory="true" name="Arquitectura_Despliegue">
-                <feature name="Cloud_MultiTenant"/>
-                <feature name="Cloud_SingleTenant"/>
-                <feature name="On_Premise"/>
+            <alt abstract="true" mandatory="true" name="Arquitectura_Despliegue">
+                <description>Modelo de despliegue del producto.</description>
+                <feature name="Cloud_MultiTenant">
+                    <description>Nube compartida por varias entidades (inquilinos).</description>
+                </feature>
+                <feature name="Cloud_SingleTenant">
+                    <description>Nube dedicada a una sola entidad.</description>
+                </feature>
+                <feature name="On_Premise">
+                    <description>Instalación en la infraestructura de la entidad.</description>
+                </feature>
             </alt>
         </and>
     </struct>
     <constraints>
         <rule>
+            <description>R1: La biometría usa los sensores y las API del teléfono.</description>
             <imp>
                 <var>Auth_Biometria</var>
                 <var>Canal_Mobile</var>
             </imp>
         </rule>
         <rule>
+            <description>R2: Un giro internacional exige verificación reforzada antes de ejecutarse.</description>
             <imp>
                 <var>Pago_SWIFT</var>
                 <var>Auth_Token_OTP</var>
             </imp>
         </rule>
         <rule>
+            <description>R3: La política de aislamiento de la línea no permite SWIFT en la nube compartida.</description>
             <imp>
                 <var>Pago_SWIFT</var>
                 <not>
@@ -66,12 +129,14 @@
             </imp>
         </rule>
         <rule>
+            <description>R4: Los pagos con tarjeta no presenciales requieren un factor dinámico contra el fraude.</description>
             <imp>
                 <var>Pago_Tarjetas</var>
                 <var>Auth_Token_OTP</var>
             </imp>
         </rule>
         <rule>
+            <description>R5: El flujo USSD no puede completar la tokenización y autenticación que exige el rail de tarjetas.</description>
             <imp>
                 <var>Canal_USSD</var>
                 <not>
