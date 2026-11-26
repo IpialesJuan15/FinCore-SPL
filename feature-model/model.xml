@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+    <struct>
+        <and abstract="true" mandatory="true" name="FinCore_SPL">
+            <and mandatory="true" name="Core_Bancario">
+                <feature mandatory="true" name="IAM"/>
+                <feature mandatory="true" name="Core_Ledger"/>
+                <feature mandatory="true" name="Historial_Movimientos"/>
+                <feature mandatory="true" name="Notificaciones"/>
+                <feature mandatory="true" name="Auditoria_Logs"/>
+                <feature mandatory="true" name="Seguridad_Cifrado"/>
+                <feature mandatory="true" name="Limites_Transaccionales"/>
+                <feature mandatory="true" name="BackOffice_Admin"/>
+            </and>
+            <or mandatory="true" name="Canales_Acceso">
+                <feature name="Canal_Web"/>
+                <feature name="Canal_Mobile"/>
+                <feature name="Canal_USSD"/>
+            </or>
+            <or mandatory="true" name="Autenticacion">
+                <feature name="Auth_Password"/>
+                <feature name="Auth_Biometria"/>
+                <feature name="Auth_Token_OTP"/>
+            </or>
+            <or mandatory="true" name="Redes_Pago">
+                <feature name="Pago_ACH_Local"/>
+                <feature name="Pago_QR"/>
+                <feature name="Pago_Tarjetas"/>
+                <feature name="Pago_SWIFT"/>
+            </or>
+            <and name="Modulo_Creditos">
+                <feature mandatory="true" name="Tabla_Amortizacion"/>
+                <feature name="Scoring_IA"/>
+            </and>
+            <alt mandatory="true" name="Regulacion_Pais">
+                <feature name="Reg_Ecuador_SRI"/>
+                <feature name="Reg_Peru_SUNAT"/>
+                <feature name="Reg_Colombia_DIAN"/>
+            </alt>
+            <alt mandatory="true" name="Arquitectura_Despliegue">
+                <feature name="Cloud_MultiTenant"/>
+                <feature name="Cloud_SingleTenant"/>
+                <feature name="On_Premise"/>
+            </alt>
+        </and>
+    </struct>
+    <constraints>
+        <rule>
+            <imp>
+                <var>Auth_Biometria</var>
+                <var>Canal_Mobile</var>
+            </imp>
+        </rule>
+        <rule>
+            <imp>
+                <var>Pago_SWIFT</var>
+                <var>Auth_Token_OTP</var>
+            </imp>
+        </rule>
+        <rule>
+            <imp>
+                <var>Pago_SWIFT</var>
+                <not>
+                    <var>Cloud_MultiTenant</var>
+                </not>
+            </imp>
+        </rule>
+        <rule>
+            <imp>
+                <var>Pago_Tarjetas</var>
+                <var>Auth_Token_OTP</var>
+            </imp>
+        </rule>
+        <rule>
+            <imp>
+                <var>Canal_USSD</var>
+                <not>
+                    <var>Pago_Tarjetas</var>
+                </not>
+            </imp>
+        </rule>
+    </constraints>
+</featureModel>
